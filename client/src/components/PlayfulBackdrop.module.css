@@ -1,0 +1,39 @@
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  width: min(460px, 72vw);
+  height: min(460px, 72vw);
+  border-radius: 58% 42% 62% 38% / 48% 55% 45% 52%;
+  filter: blur(56px);
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .blob {
+  mix-blend-mode: screen;
+  opacity: 0.22;
+  filter: blur(64px);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 5%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black, transparent);
+}
+
+[data-theme="dark"] .grid {
+  opacity: 0.16;
+}

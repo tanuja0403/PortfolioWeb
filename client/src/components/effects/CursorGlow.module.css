@@ -1,0 +1,22 @@
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--gx) var(--gy),
+    color-mix(in srgb, var(--pink) 22%, transparent) 0%,
+    transparent 55%
+  );
+  opacity: 0.55;
+  transition: opacity 0.4s var(--ease-out, ease);
+}
+
+[data-theme="dark"] .glow {
+  opacity: 0.35;
+  background: radial-gradient(
+    480px circle at var(--gx) var(--gy),
+    color-mix(in srgb, var(--accent) 12%, transparent) 0%,
+    transparent 58%
+  );
+}

@@ -1,0 +1,57 @@
+.panel {
+  position: relative;
+  width: 100%;
+  padding: var(--section-pad-y) 0;
+}
+
+.bandA {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--white) 40%, transparent) 0%,
+    transparent 45%,
+    color-mix(in srgb, var(--pink) 8%, transparent) 100%
+  );
+}
+
+.bandB {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pink) 10%, transparent) 0%,
+    transparent 50%,
+    color-mix(in srgb, var(--white) 35%, transparent) 100%
+  );
+}
+
+[data-theme="dark"] .bandA {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 55%, transparent) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .bandB {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--white) 8%, transparent) 0%, transparent 55%);
+}
+
+.edge {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, var(--page-max));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-soft), transparent);
+  opacity: 0.9;
+}
+
+.panel:last-of-type .edge {
+  display: none;
+}
+
+.shimmy {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 1.75rem);
+}
+
+.panelInner {
+  overflow: visible;
+}
