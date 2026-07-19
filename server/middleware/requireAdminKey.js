@@ -1,11 +1,16 @@
-/**
- * When ADMIN_API_KEY is set, POST/DELETE write routes require header: X-Admin-Key: <same value>
- * When unset, writes are open (convenient for local dev only).
- */
-export function requireAdminKey(req, res, next) {
-  const expected = process.env.ADMIN_API_KEY;
-  if (!expected) return next();
-  const sent = req.get("x-admin-key");
-  if (sent && sent === expected) return next();
-  return res.status(401).json({ message: "Invalid or missing admin key" });
-}
+export const requireAdminKey = (req, res, next) => {
+  const adminKey = process.env.ADMIN_API_KEY;
+  
+  // If no key set in env, allow all requests (development mode)
+  if (!adminKey) {
+    return next();
+  }
+
+  const providedKey = req.headers["x-admin-key"];
+
+  if (!providedKey || providedKey !== adminKey) {
+    return res.status(401).json({ error: "Invalid or missing admin key" });
+  }
+
+  next();
+};

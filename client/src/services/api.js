@@ -1,9 +1,10 @@
 import axios from "axios";
 
-const baseURL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+const apiURL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+const baseURL = apiURL.endsWith("/api") ? apiURL.substring(0, apiURL.length - 4) : apiURL;
 
 export const api = axios.create({
-  baseURL,
+  baseURL: apiURL,
   headers: { "Content-Type": "application/json" },
   timeout: 15000,
 });
@@ -28,39 +29,49 @@ export function fileUrlForCertificate(cert) {
 }
 
 export async function fetchMeta() {
-  const { data } = await api.get("/api/meta");
+  const { data } = await api.get("/meta");
   return data;
 }
 
 export async function fetchProjects() {
-  const { data } = await api.get("/api/projects");
+  const { data } = await api.get("/projects");
   return data;
 }
 
 export async function createProject(payload) {
-  const { data } = await api.post("/api/projects", payload, { headers: getAdminHeaders() });
+  const { data } = await api.post("/projects", payload, { headers: getAdminHeaders() });
+  return data;
+}
+
+export async function updateProject(id, payload) {
+  const { data } = await api.patch(`/projects/${id}`, payload, { headers: getAdminHeaders() });
   return data;
 }
 
 export async function deleteProject(id) {
-  const { data } = await api.delete(`/api/projects/${id}`, { headers: getAdminHeaders() });
+  const { data } = await api.delete(`/projects/${id}`, { headers: getAdminHeaders() });
   return data;
 }
 
 export async function sendContact(payload) {
-  const { data } = await api.post("/api/contact", payload);
+  const { data } = await api.post("/contact", payload);
   return data;
 }
 
 export async function fetchCertificates() {
-  const { data } = await api.get("/api/certificates");
+  const { data } = await api.get("/certificates");
   return data;
 }
 
-export async function uploadCertificates(files) {
+export async function uploadCertificates(files, title, issuer, date, description) {
   const fd = new FormData();
   for (const f of files) fd.append("files", f);
-  const { data } = await axios.post(`${baseURL}/api/certificates`, fd, {
+  fd.append("title", title);
+  fd.append("issuer", issuer);
+  if (date) fd.append("date", date);
+  if (description) fd.append("description", description);
+  
+  const { data } = await axios.post(`${apiURL}/certificates`, fd, {
     timeout: 120000,
     maxBodyLength: Infinity,
     maxContentLength: Infinity,
@@ -69,7 +80,23 @@ export async function uploadCertificates(files) {
   return data;
 }
 
-export async function deleteCertificate(id) {
-  const { data } = await api.delete(`/api/certificates/${id}`, { headers: getAdminHeaders() });
+export async function updateCertificate(id, payload) {
+  const { data } = await api.patch(`/certificates/${id}`, payload, { headers: getAdminHeaders() });
   return data;
 }
+
+export async function deleteCertificate(id) {
+  const { data } = await api.delete(`/certificates/${id}`, { headers: getAdminHeaders() });
+  return data;
+}
+
+export async function fetchProfile() {
+  const { data } = await api.get("/profile");
+  return data;
+}
+
+export async function updateProfile(payload) {
+  const { data } = await api.patch("/profile", payload, { headers: getAdminHeaders() });
+  return data;
+}
+
